@@ -24,14 +24,37 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install development tools
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Lint Python code
+        run: ruff check .
+
       - name: Run application
         run: python app.py
 
-      - name: Run automated tests
-        run: python -m unittest discover -v
+      - name: Run tests with coverage
+        run: coverage run --branch -m unittest discover -v
+
+      - name: Enforce test coverage
+        run: coverage report --fail-under=100
+
+      - name: Audit Python dependencies
+        run: pip-audit --local
 
       - name: Build container image
-        run: docker build --tag devops-cicd-portfolio:ci .
+        run: docker build --pull --tag devops-cicd-portfolio:ci .
+
+      - name: Scan container image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: devops-cicd-portfolio:ci
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: os,library
+          scanners: vuln
+          severity: CRITICAL,HIGH
 
       - name: Smoke test container
         run: docker run --rm devops-cicd-portfolio:ci

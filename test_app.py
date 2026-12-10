@@ -14,6 +14,10 @@ class TestApp(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_total(-25, 4)
 
+    def test_negative_quantity(self):
+        with self.assertRaises(ValueError):
+            calculate_total(25, -4)
+
 
 if __name__ == "__main__":
     unittest.main()
