@@ -62,7 +62,8 @@ the installed environment, including transitive development dependencies; the
 application currently has no third-party runtime dependencies. Trivy blocks
 fixable HIGH and CRITICAL OS/library vulnerabilities. Unfixed vulnerabilities
 are excluded by the current policy; a passing scan is not a guarantee of
-security. CI pulls the base image when building to pick up available fixes.
+security. CI pulls the latest base image, and the Dockerfile applies available
+Debian package updates during the build.
 
 ### GitHub activation and completion criteria
 
