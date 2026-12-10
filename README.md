@@ -23,7 +23,7 @@ python -m unittest discover -v
 | 1. CI fundamentals | GitHub Actions, automated tests, workflow logs, and pull requests | Complete |
 | 2. Containerization | Build and smoke-test a Docker image in CI | Complete |
 | 3. Infrastructure as Code | Terraform formatting and validation, plus a Kubernetes Job on kind | Complete |
-| 4. Security and quality | Linting, test coverage, dependency auditing, code scanning, image vulnerability scanning, and branch protection | Configured locally; GitHub verification and branch protection pending |
+| 4. Security and quality | Linting, test coverage, dependency auditing, code scanning, image vulnerability scanning, and branch protection | Complete |
 | 5. Jenkins comparison | Recreate the pipeline locally with Docker and a Jenkinsfile | Planned |
 | 6. RAG knowledge assistant | Build a local DevOps assistant using Ollama, Chroma, and Streamlit, then adapt Docker and Kubernetes and add mocked AI tests | Planned |
 | 7. Agentic troubleshooting | Read CI logs, retrieve guidance, classify failures, and suggest fixes | Planned |
@@ -65,22 +65,14 @@ are excluded by the current policy; a passing scan is not a guarantee of
 security. CI pulls the latest base image, and the Dockerfile applies available
 Debian package updates during the build.
 
-### GitHub activation and completion criteria
+### Phase 4 verification
 
-1. If CodeQL default setup is already enabled, switch to advanced setup in
-   **Settings > Code security** before using the checked-in CodeQL workflow.
-2. Push these changes to a branch and open a pull request targeting `main`.
-3. Verify `Run Python Tests`, `Analyze (actions)`, and `Analyze (python)` pass,
-   including the image scan and Kubernetes Job output check.
-4. In **Settings > Branches** or **Settings > Rules > Rulesets**, protect `main`:
-   require a pull request, require the three passing checks above, and require
-   branches to be up to date before merging. Select the actual check names after
-   they appear in a workflow run. If working solo, do not require a separate
-   approving reviewer unless another collaborator is available.
-5. Confirm the rule is active and blocks merging a pull request with failing
-   required checks. Mark Phase 4 complete only after the workflow and repository
-   settings have been verified.
+The [Phase 4 pull request](https://github.com/rsknp9/devops-cicd-portfolio/pull/1)
+was merged after `Run Python Tests`, `Analyze (actions)`, `Analyze (python)`,
+and `CodeQL` passed. The Python CI job includes linting, 100% statement and
+branch coverage, dependency auditing, the Trivy image scan, and the Kubernetes
+Job smoke test.
 
-Branch protection is a GitHub repository setting, not something these workflow
-files enable. CodeQL also requires an eligible public repository or the
-appropriate GitHub Code Security entitlement for a private repository.
+GitHub branch protection is enabled for `main`: pull requests are required,
+branches must be up to date, and `Run Python Tests`, `Analyze (actions)`, and
+`Analyze (python)` are required status checks. Approvals are not required.
